@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Ласкаво просимо</h1>
+
+<h2>Продукти:</h2>
+<ul>
+    {% for p in products %}
+    <li>{{ p.name }} - {{ p.price }} грн</li>
+    {% endfor %}
+</ul>
+
+{% if previous_page and previous_page != '/' %}
+    <p><small>🔙 Ви раніше були на сторінці: {{ previous_page }}</small></p>
+{% endif %}
+
+{% endblock %}

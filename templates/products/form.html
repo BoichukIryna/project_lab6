@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    
+    <p>{{ form.name.label }}<br>{{ form.name(size=50) }}</p>
+    <p>{{ form.description.label }}<br>{{ form.description(rows=5, cols=50) }}</p>
+    <p>{{ form.base_price.label }}<br>{{ form.base_price() }}</p>
+    <p>{{ form.risk_level.label }}<br>{{ form.risk_level() }}</p>
+    
+    {{ form.submit() }}
+</form>
+
+<a href="/products/">Назад до списку</a>
+{% endblock %}

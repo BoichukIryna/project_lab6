@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Договори страхування</h1>
+
+{% if current_client.role == 'admin' %}
+    <p style="color: green;">Ви зайшли як <strong>АДМІН</strong>. Ви бачите ВСІ договори всіх клієнтів.</p>
+    <a href="/contracts/create/{{ current_client.id }}/">➕ Додати договір для будь-якого клієнта</a>
+{% else %}
+    <p>Ви зайшли як <strong>КЛІЄНТ</strong>: {{ current_client.name }}. Ви бачите ТІЛЬКИ свої договори.</p>
+    <a href="/contracts/create/{{ current_client.id }}/">➕ Додати договір для себе</a>
+{% endif %}
+
+<table border="1" cellpadding="8" style="margin-top: 20px; width: 100%;">
+    <thead>
+        <tr><th>ID</th><th>Клієнт</th><th>Тип</th><th>Продукти</th><th>Сума</th><th>Щомісяця</th><th>Період</th><th>Статус</th><th>Дії</th></tr>
+    </thead>
+    <tbody>
+        {% for contract in contracts %}
+        <tr>
+            <td>{{ contract.id }}</td>
+            <td>{{ contract.client.name }}</td>
+            <td>{{ contract.contract_type }}</td>
+            <td>
+                {% if contract.products %}
+                     {% for p in contract.products %}
+                        {{ p.name }}{% if not loop.last %}, {% endif %}
+                     {% endfor %}
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td>{{ contract.sum_insured }} грн</td>
+            <td>{{ contract.monthly_premium }} грн</td>
+            <td>{{ contract.start_date }} - {{ contract.end_date }}</td>
+            <td>{% if contract.is_active %}✅ Активний{% else %}❌ Ні{% endif %}</td>
+            <td>
+                <a href="/contracts/edit/{{ contract.id }}/{{ current_client.id }}/">✏️</a>
+                <a href="/contracts/delete/{{ contract.id }}/{{ current_client.id }}/" onclick="return confirm('Видалити?')">🗑️</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/">На головну</a>
+{% endblock %}

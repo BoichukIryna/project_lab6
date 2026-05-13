@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Форма клієнта</h1>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    {% for field in form if field.widget.input_type != 'hidden' %}
+    <p>{{ field.label }}<br>{{ field(size=40) }}</p>
+    {% endfor %}
+    <button type="submit">Зберегти</button>
+</form>
+<a href="/clients/">Назад</a>
+{% endblock %}

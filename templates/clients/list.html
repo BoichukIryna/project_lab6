@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Клієнти</h1>
+<a href="/clients/create/">Додати</a>
+<table>
+    <tr><th>ID</th><th>ПІБ</th><th>Email</th><th>Роль</th><th>Дії</th></tr>
+    {% for c in clients %}
+    <tr>
+        <td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.email }}</td><td>{{ c.role }}</td>
+        <td>
+            <a href="/clients/edit/{{ c.id }}/">✏️</a>
+            <a href="/clients/delete/{{ c.id }}/" onclick="return confirm('Видалити?')">🗑️</a>
+            <a href="/passport/{{ c.id }}/">🪪 Паспорт</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

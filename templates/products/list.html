@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Страхові продукти</h1>
+
+<a href="/products/create/">➕ Додати продукт</a>
+
+<table border="1" cellpadding="8" style="margin-top: 20px; width: 100%;">
+    <thead>
+        <tr><th>ID</th><th>Назва</th><th>Опис</th><th>Ціна</th><th>Ризик</th><th>Дії</th></tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.description|truncate(50) }}</td>
+            <td>{{ product.base_price }} грн</td>
+            <td>{{ product.risk_level }}</td>
+            <td>
+                <a href="/products/edit/{{ product.id }}/">✏️</a>
+                <a href="/products/delete/{{ product.id }}/" onclick="return confirm('Видалити?')">🗑️</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
